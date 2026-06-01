@@ -1,0 +1,89 @@
+<% layout('/layout/boilerplate') -%>
+
+  <div class="row">
+    <div class="col-8 offset-2">
+      <h3>EditListing :</h3>
+      <br>
+
+      <form
+        method="post" novalidate 
+        class="needs-validation"action="/listings/<%=listing._id%>?_method=PUT"
+        onsubmit="return confirm('are you sure to edit this listing?');"
+      >
+        <div class="mb-3">
+          <label for="titile" class="form-label">Title:</label>
+          <input
+            name="listing[title]"
+            type="text"
+            value="<%=listing.title%>"
+            placeholder="enter title"
+            class="form-control"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description:</label>
+          <textarea
+            rows="8"
+            cols="30"
+            name="listing[description]"
+            id="description"
+            class="form-control"
+            required
+          ><%=listing.description%> </textarea>
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">Image Link</label>
+          <input
+            name="listing[image][url]"
+            value="<%=listing.image.url%>"
+            placeholder="enter image/url"
+            type="text"
+            class="form-control"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="price" class="form-label"> Price:</label>
+          <input
+            name="listing[price]"
+            placeholder="enter price"
+            value="<%=listing.price%>"
+            type="number"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="country" class="form-label">Country:</label>
+          <input
+            type="text"
+            placeholder="enter country"
+            value="<%=listing.country%>"
+            name="listing[country]"
+            id=""
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input
+            type="text"
+            placeholder="enter location"
+            value="<%=listing.location%>"
+            name="listing[location]"
+            id=""
+            class="form-control"
+            required
+          />
+        </div>
+
+        <button style="background-color: blue ; color: white;">submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/script.js"></script>
