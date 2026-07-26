@@ -16,5 +16,10 @@
     "joi": "^18.2.1",
     "method-override": "^3.0.0",
     "mongoose": "^9.4.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.0",
+    "globals": "^17.7.0"
   }
 }

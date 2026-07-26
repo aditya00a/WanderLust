@@ -45,7 +45,7 @@ body{
 }
 /* card */
 
-.card{
+listing-card{
     border: none !important;
     margin-bottom: 1rem !important;
     padding: 2rem !important;
