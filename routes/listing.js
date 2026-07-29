@@ -4,6 +4,7 @@ const Listing = require("../models/listing.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const { listingSchema, reviewSchema } = require("../schema.js");
+const {isLoggedIn} = require("../middleware.js");
 
 const validateListing = (req, res, next) => {
   let { error } = listingSchema.validate(req.body);
@@ -24,8 +25,10 @@ router.get(
     res.render("listings/index.ejs", { allListings });
   }),
 );
-// add listings route
-router.get("/new", (req, res) => {
+// new route
+router.get("/new",isLoggedIn, (req, res) => {
+
+  
   res.render("listings/add.ejs");
 });
 // show route
@@ -36,7 +39,12 @@ router.get(
     let { id } = req.params;
     const listing = await Listing.findById(id).populate("reviews");
 
-    res.render("listings/show", { listing });
+    if(!listing){
+      req.flash("error", "listing does not exist");
+      return res.redirect("/listings");
+    }
+
+   res.render("listings/show", { listing });
   }),
 );
 
@@ -52,6 +60,7 @@ router.post(
     }
     const newListing = new Listing(req.body.listing);
     await newListing.save();
+    req.flash("success", "new listing created!");
     res.redirect("/listings");
   }),
 );
@@ -59,33 +68,41 @@ router.post(
 // edit route
 
 router.get(
-  "/:id/edit",
+  "/:id/edit",isLoggedIn,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
+    if(!listing){
+      req.flash("error", "listing does not exist");
+      return res.redirect("/listings");
+    }
+
     res.render("listings/edit.ejs", { listing });
   }),
 );
 
 router.put(
-  "/:id",
+  "/:id",isLoggedIn,
   validateListing,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
 
     await Listing.findByIdAndUpdate(id, req.body.listing);
+    req.flash("success", "listing updated")
 
     res.redirect(`/listings/${id}`);
   }),
 );
 
 // delete route
+// to be change because redirect to alllisting not listing
 router.delete(
-  "/:id",
+  "/:id",isLoggedIn,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
 
     let deletedList = await Listing.findByIdAndDelete(id);
+    req.flash("success", "listing deleted!")
     res.redirect("/listings");
   }),
 );
