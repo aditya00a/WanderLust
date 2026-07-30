@@ -5,30 +5,21 @@ const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const Listing = require("../models/listing.js");
 const Review = require("../models/review.js");
-const {reviewSchema } = require("../schema.js");
+const{validateReview, isLoggedIn, isReviewAuthor} = require("../middleware.js")
 
 
-const validateReview = (req, res, next) => {
-  console.log(req.body); // Debug
-
-  const { error } = reviewSchema.validate(req.body);
-
-  if (error) {
-    const errmsg = error.details.map((el) => el.message).join(", ");
-    throw new ExpressError(400, errmsg);
-  }
-
-  next();
-};
 
 
 // Reviews post route
 router.post(
-  "/",
+  "/",isLoggedIn,
   validateReview,
   wrapAsync(async (req, res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
+    newReview.author = req.user._id;
+
+    console.log(newReview);
 
     listing.reviews.push(newReview);
 
@@ -42,7 +33,7 @@ router.post(
 // review delete route
 
 router.delete(
-  "/:reviewId",
+  "/:reviewId",isReviewAuthor,
   wrapAsync(async (req, res) => {
     let { id, reviewId } = req.params;
 
