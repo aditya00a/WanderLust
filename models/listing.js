@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 
-const Review = require("./review.js")
+const Review = require("./review.js");
+const { string } = require("joi");
 
 const Schema = mongoose.Schema;
 
@@ -11,14 +12,8 @@ const listingSchema = new Schema({
   },
   description: String,
   image: {
-    filename: {
-      type: String,
-      default: "listingimage"
-    },
-    url: {
-      type: String,
-     default: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2glMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60"
-    }
+    url: String,
+    filename: String,
   },
   price: Number,
   location: String,
@@ -27,26 +22,24 @@ const listingSchema = new Schema({
     {
       type: Schema.Types.ObjectId,
       ref: "Review",
-    }
+    },
   ],
 
   owner: {
     type: Schema.Types.ObjectId,
-    ref: "User"
-  }
+    ref: "User",
+  },
 });
 
 listingSchema.post("findOneAndDelete", async (listing) => {
   if (listing) {
     await Review.deleteMany({
-      _id: { $in: listing.reviews }
+      _id: { $in: listing.reviews },
     });
 
-    console.log("received delete")
+    console.log("received delete");
   }
 });
-
-
 
 const Listing = mongoose.model("Listing", listingSchema);
 
