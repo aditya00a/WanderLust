@@ -1,4 +1,11 @@
 <% layout('/layout/boilerplate') -%>
+<script>
+  const mapToken = "<%= process.env.MAP_TOKEN%>";
+
+const coordinates = JSON.parse('<%- JSON.stringify(listing.geometry.coordinates) %>');
+  const listingLocation = "<%= listing.location %>";
+
+</script>
 <div class="row">
   <div class="col-8 offset-2">
 
@@ -73,9 +80,9 @@
 
       <hr>
 
-      <p><b>All Review</b></p>
-
+      <% if(listing.reviews.length >0 ) {%>
       <div class="row">
+        <p><b>All Review</b></p>
 
         <% for (let review of listing.reviews) { %>
         <div class="card col-5 mb-3 ms-3">
@@ -98,8 +105,22 @@
 
 
       </div>
+
+      <% } %>
+
+
+    </div>
+
+    <div class="col-6 offset-2 mb-3">
+      <h3>where you'll be</h3>
+      <div id="map"></div>
     </div>
   </div>
 
 
 </div>
+
+<script src="/js/map.js">
+
+</script>
+

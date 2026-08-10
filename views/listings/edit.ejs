@@ -8,6 +8,7 @@
       <form
         method="post" novalidate 
         class="needs-validation"action="/listings/<%=listing._id%>?_method=PUT"
+        enctype="multipart/form-data"
         onsubmit="return confirm('are you sure to edit this listing?');"
       >
         <div class="mb-3">
@@ -33,12 +34,16 @@
           ><%=listing.description%> </textarea>
         </div>
         <div class="mb-3">
-          <label for="image" class="form-label">Image Link</label>
+          <label for="description" class="form-label">Orignal Listing Image</label>
+          <br>
+          <img src="<%= orignalImgUrl %>" alt="">
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">upload New Image: </label>
           <input
-            name="listing[image][url]"
-            value="<%=listing.image.url%>"
+            name="listing[image]"
             placeholder="enter image/url"
-            type="text"
+            type="file"
             class="form-control"
           />
         </div>

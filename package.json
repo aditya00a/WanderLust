@@ -1,4 +1,7 @@
 {
+  "engines": {
+    "node": "v24.18.0"
+  },
   "name": "project_01",
   "version": "1.0.0",
   "description": "first_project",
@@ -10,8 +13,10 @@
   "author": "Aditya",
   "license": "ISC",
   "dependencies": {
+    "@mapbox/mapbox-sdk": "^0.16.2",
     "cloudinary": "^1.41.3",
     "connect-flash": "^0.1.1",
+    "connect-mongo": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.4.2",
     "ejs": "^5.0.2",

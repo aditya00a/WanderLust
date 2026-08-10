@@ -1,75 +1,75 @@
-body{
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
-.container{
-    flex: 1;
-}
-
-.navbar{
-    height: 5rem;
+.container {
+  flex: 1;
 }
 
-.fa-compass{
-    color: #fe424d;
-    font-size:2rem ;
+.navbar {
+  height: 5rem;
 }
 
-.f-info-links a{
-    text-decoration: none;
-    color: #222222;
-}
-.f-info-links:hover{
-    text-decoration: underline;
-}
-.f-info-links,.f-info-socials, .f-info-brand{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.fa-compass {
+  color: #fe424d;
+  font-size: 2rem;
 }
 
-
-.f-info-socials i{
-    margin-right: 0.7rem;
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
 }
-.f-info{
-    background-color: #ebebeb;
-    text-align: center;
-    height: 8rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: space-evenly;
+.f-info-links:hover {
+  text-decoration: underline;
+}
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-info-socials i {
+  margin-right: 0.7rem;
+}
+.f-info {
+  background-color: #ebebeb;
+  text-align: center;
+  height: 8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: space-evenly;
 }
 /* card */
 
-listing-card{
-    border: none !important;
-    margin-bottom: 1rem !important;
-    padding: 2rem !important;
-    text-decoration: none;
+listing-card {
+  border: none !important;
+  margin-bottom: 1rem !important;
+  padding: 2rem !important;
+  text-decoration: none;
 }
 
-.card-img-top{
-    border-radius: 1rem !important;
-    width: 100% !important;
-    object-fit: cover !important;
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
 }
-.card-body{
-    padding: 0;
-    font-weight: 400;
-}
-
-.title-decription{
-    text-decoration: none;
-    color: inherit;
+.card-body {
+  padding: 0;
+  font-weight: 400;
 }
 
+.title-decription {
+  text-decoration: none;
+  color: inherit;
+}
 
-.show-image{
-    height: 30vh;
+.show-image {
+  height: 30vh;
 }
 .btns {
   display: flex;
@@ -97,4 +97,11 @@ listing-card{
 /* Delete button */
 .delete-btn {
   background-color: #222;
+}
+
+/* map */
+
+#map {
+    height: 300px;
+    width: 80vh;
 }

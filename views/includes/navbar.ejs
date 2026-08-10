@@ -1,6 +1,30 @@
+<style>
+  .btn-search{
+    background-color: #ff4d4d;
+    color: white;
+    display: flex;
+    align-items: center;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+  }
+  .btn-search:hover{
+    background-color: #ff4d4d;
+    color: white;
+  }
+
+  .btn-search i {
+    display: "inline";
+  }
+  .form-control{
+    border-radius: 25px;
+  }
+</style>
+
+
+
 <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
     <button
       class="navbar-toggler"
       type="button"
@@ -14,15 +38,32 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link active" aria-current="page" href="/">Home</a>
-        <a class="nav-link active" href="/listings">All Listings</a>
-        <a class="nav-link active" href="/listings/new">Add New Listings</a>
+        <a class="nav-link active" href="/listings">Explore</a>
       </div>
+
+
+
+      <div class="search ms-auto">
+        <nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <form class="d-flex" role="search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+      <button class="btn btn-search" type="submit"> <i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+  </div>
+</nav>
+      </div>
+
+
+
+
+
       <div class="navbar-nav ms-auto">
+        <a class="nav-link active" href="/listings/new">Airbnb your home</a>
 
         <%   if(!currUser){  %>
-          <a class="nav-link active" aria-current="page" href="/signup">Sign Up</a>
-          <a class="nav-link active" href="/login">Log In</a>
+          <a class="nav-link active" aria-current="page" href="/signup"> <b> Sign Up</b></a>
+          <a class="nav-link active" href="/login"><b> Log In</b></a>
 
         <% } %>
 

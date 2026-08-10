@@ -1,9 +1,15 @@
-if(process.env.NODE_ENV!= "production"){
+const dns = require("dns");
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
+
+if (process.env.NODE_ENV !== "production") {
   require("dotenv").config();
 }
-
-require('dotenv').config();
-console.log(process.env.SECRET)
+console.log("SECRET:", process.env.SECRET);
+console.log("DB URL EXISTS:", !!process.env.ATLASDB_URL);
+// require('dotenv').config();
+// console.log(process.env.SECRET)
 
 
 const express = require("express");
@@ -14,7 +20,8 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const review = require("./models/review.js");
-const season = require("express-session")
+const session = require("express-session");
+const { MongoStore } = require("connect-mongo");
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
@@ -25,18 +32,26 @@ const reviewsRouter = require("./routes/review.js");
 const user  = require("./routes/user.js");
 
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+
+const dburl = process.env.ATLASDB_URL;
 
 main()
   .then(() => {
     console.log("connected to db");
+
+    app.listen(8080, () => {
+      console.log("server is listening");
+    });
   })
   .catch((err) => {
+    console.log("Database connection failed:");
     console.log(err);
   });
 
+
+
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/wonderlust");
+  await mongoose.connect(dburl);
 }
 
 app.set("view engine", "ejs");
@@ -46,8 +61,23 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+const store = MongoStore.create({
+  mongoUrl : dburl,
+  crypto: {
+    secret:process.env.SECRET
+  },
+  touchAfter:24*3600
+})
+
+store.on("error", (err) => {
+  console.log("error in mongo session store", err);
+});
+
+
+
 const sessonOption = {
-  secret: "mysupersecretcode",
+  store,
+ secret: process.env.SECRET,
   resave:  false,
   saveUninitialized : true,
   cookie: {
@@ -59,11 +89,8 @@ const sessonOption = {
 };
 
 
-app.get("/", (req, res) => {
-  res.send("hi this is the root ");
-});
 
-app.use(season(sessonOption));
+app.use(session(sessonOption));
 app.use(flash());
 
 
@@ -81,15 +108,7 @@ app.use((req, res, next)=>{
   next();
 });
 
-// app.get("/demouser" , async (req, res)=>{
-//   let fakeUser = new User({
-//     email: "aditya@gmail.com",
-//     username: "aditya12",
-//   });
 
-//   let registeredUser = await User.register(fakeUser, "helloworld");
-//   res.send(registeredUser);
-// })
 
 
 app.use("/listings", listingsRouter);
@@ -102,6 +121,4 @@ app.use((err, req, res, next) => {
   res.status(statusCode).render("error.ejs", { err });
 });
 
-app.listen(8080, () => {
-  console.log("server is listening");
-});
+
